@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloodWorks Klang</title>
+<meta name="claude:search" content="FloodWorks Klang is a student advocacy website about flash floods in Klang, Malaysia, with three pages: an accessible learning page with read-aloud, text size controls, interactive drain and retention pond models, a flood timeline, a myth-or-fact quiz and a flood-ready checklist; a water puzzle game in the style of Where's My Water with pipes, watergates, rubbish and plants to water; and an About us page linking the project to SDG 11 and SDG 13. Deep teal and clay colours with illustrated rain scenes.">
+<link rel="artifact-thumbnail" href="logo-1280x640.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1716);--ink:light-dark(#14232a,#e6efee);--soft:light-dark(#44585c,#a9bdbb);--teal:#14514b;--sea:#2f9e8b;--navy:#23253a;--teal2:light-dark(#e2efec,#12302c);--clay:#b9824f;--acc:#ff6a1a;--line:light-dark(#d3e0dd,#24433e);--card:light-dark(#f2f7f6,#10262a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,52px);font-weight:800}h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;font:600 16px Archivo,sans-serif;cursor:pointer;text-decoration:none;background:var(--acc);color:#1a0d04}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:disabled{opacity:.7;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:130px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:#fff;color:#000;padding:10px 16px;border-radius:8px}.skip:focus{top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px 16px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.logo{font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo span.mk{flex:none;width:46px;height:46px;border-radius:12px;background:#f6f6f6;display:grid;place-items:center}
+.logo img{width:36px;height:auto;display:block}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a{text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:#fff;color:var(--teal)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#learn"><span class="mk"><img src="logo-mark.png" alt=""></span>FloodWorks Klang</a>
+    <nav class="tabs" aria-label="Pages">
+      <a href="#learn" id="t-learn">Learn</a>
+      <a href="#play" id="t-play">Play</a>
+      <a href="#about" id="t-about">About us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ===================== LEARN ===================== -->
+<section id="learn" class="view">
+<div id="zoomer">
+
+<style>
+.hero{background:var(--teal);color:#fff;padding:36px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:end}
+.hero p{color:#d8ebe7;font-size:18px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 36px}
+.hero svg{display:block;width:100%;height:auto;border-radius:18px 18px 0 0}
+.rain line{animation:fall .7s linear infinite}
+.rain line:nth-child(3n){animation-delay:-.25s}.rain line:nth-child(3n+1){animation-delay:-.5s}
+@keyframes fall{from{transform:translate(0,-40px)}to{transform:translate(-10px,60px)}}
+.surge{animation:surge 5s ease-in-out infinite alternate}
+@keyframes surge{from{transform:translateY(8px)}to{transform:translateY(-6px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .cta{margin-bottom:8px}}
+</style>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>When rain hits Klang hard, where should the water go?</h1>
+      <p>Flash floods hit Klang again and again. Drains overflow in minutes, roads turn into rivers and families have to leave home. This page explains why, in plain words, and shows what really helps.</p>
+      <div class="cta">
+        <a class="btn" href="#solutions">See the solutions</a>
+        <a class="btn ghost" href="#play">Play the game</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 640 420" role="img" aria-label="Drawing of Klang shophouses in heavy rain. A clogged drain overflows and floodwater rises in the street, while a retention pond on the right stores water next to Sungai Klang.">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26403d"/><stop offset="1" stop-color="#6f8f8f"/></linearGradient>
+        <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa6d8" stop-opacity=".85"/><stop offset="1" stop-color="#1d5f86" stop-opacity=".95"/></linearGradient>
+      </defs>
+      <rect width="640" height="420" fill="url(#sky)"/>
+      <g fill="#1c2b2c" opacity=".85"><ellipse cx="120" cy="40" rx="140" ry="40"/><ellipse cx="330" cy="30" rx="150" ry="38"/><ellipse cx="540" cy="44" rx="150" ry="42"/></g>
+      <g class="rain" stroke="#cfe6ee" stroke-width="2" stroke-linecap="round" opacity=".7">
+        <line x1="40" y1="70" x2="32" y2="92"/><line x1="90" y1="100" x2="82" y2="122"/><line x1="140" y1="76" x2="132" y2="98"/><line x1="190" y1="110" x2="182" y2="132"/><line x1="240" y1="80" x2="232" y2="102"/><line x1="290" y1="104" x2="282" y2="126"/><line x1="340" y1="72" x2="332" y2="94"/><line x1="390" y1="112" x2="382" y2="134"/><line x1="440" y1="82" x2="432" y2="104"/><line x1="490" y1="100" x2="482" y2="122"/><line x1="540" y1="74" x2="532" y2="96"/><line x1="590" y1="108" x2="582" y2="130"/><line x1="65" y1="150" x2="57" y2="172"/><line x1="165" y1="160" x2="157" y2="182"/><line x1="265" y1="146" x2="257" y2="168"/><line x1="365" y1="158" x2="357" y2="180"/><line x1="465" y1="150" x2="457" y2="172"/><line x1="565" y1="160" x2="557" y2="182"/>
+      </g>
+      <rect x="20" y="150" width="76" height="150" fill="#e9c46a"/><rect x="96" y="132" width="80" height="168" fill="#e8e2cf"/><rect x="176" y="156" width="76" height="144" fill="#8fb8a8"/><rect x="252" y="140" width="80" height="160" fill="#f1a27a"/><rect x="332" y="160" width="72" height="140" fill="#e8e2cf"/>
+      <g fill="#2b3a40" opacity=".8">
+        <path d="M34 200v-18a10 10 0 0 1 20 0v18zM62 200v-18a10 10 0 0 1 20 0v18zM112 186v-18a10 10 0 0 1 20 0v18zM142 186v-18a10 10 0 0 1 20 0v18zM190 204v-18a10 10 0 0 1 20 0v18zM218 204v-18a10 10 0 0 1 20 0v18zM268 190v-18a10 10 0 0 1 20 0v18zM298 190v-18a10 10 0 0 1 20 0v18zM346 206v-18a10 10 0 0 1 20 0v18zM372 206v-18a10 10 0 0 1 20 0v18z"/>
+        <rect x="30" y="236" width="56" height="64"/><rect x="108" y="236" width="56" height="64"/><rect x="186" y="236" width="56" height="64"/><rect x="264" y="236" width="56" height="64"/><rect x="342" y="236" width="50" height="64"/>
+      </g>
+      <rect x="0" y="300" width="420" height="26" fill="#4b555a"/><path d="M0 326h420v8H0z" fill="#9aa3a6"/><rect x="0" y="334" width="420" height="22" fill="#5e6a6f"/>
+      <g><rect x="60" y="340" width="10" height="8" rx="2" fill="#ff6a1a"/><rect x="150" y="342" width="14" height="7" rx="2" fill="#ffd166"/><rect x="250" y="338" width="9" height="10" rx="2" fill="#f4f4f4"/><rect x="330" y="341" width="12" height="7" rx="2" fill="#ff6a1a"/></g>
+      <g class="surge"><path d="M0 278c40-8 70 8 110 0s70-8 110 0 70 8 110 0 60-6 90 0v142H0z" fill="url(#wt)"/></g>
+      <path d="M420 300h220v120H420z" fill="#4f7d4a"/><path d="M440 316h182v66c-30 12-150 12-182 0z" fill="#2f6f8f"/>
+      <path d="M446 330c30-6 60 6 90 0s60-6 80 0" stroke="#9fd3ea" stroke-width="3" fill="none" opacity=".7"/>
+      <rect x="590" y="268" width="36" height="32" fill="#d9d4c6"/><path d="M586 270l22-16 22 16z" fill="#c4532d"/>
+      <path d="M0 392c80-10 160 10 240 0s160-10 240 0 120 6 160 0v28H0z" fill="#173f55"/>
+      <g font-family="Archivo,sans-serif" font-size="14" font-weight="600" fill="#fff">
+        <text x="80" y="372">Clogged drain overflows</text><text x="458" y="404">Retention pond stores it</text>
+        <text x="20" y="412" font-size="12" opacity=".85">Sungai Klang</text><text x="560" y="262" font-size="12">Pump house</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<style>
+.tools{background:var(--navy);color:#fff;position:sticky;top:68px;z-index:15}
+.tools .wrap{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;padding-block:8px}
+.jump{display:flex;gap:4px;overflow-x:auto;flex:1 1 400px;scrollbar-width:thin}
+.jump a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px;min-height:40px;display:flex;align-items:center;color:#dfe7ea}
+.jump a:hover{background:rgba(255,255,255,.12)}
+.size{display:flex;gap:4px;align-items:center;font-size:14px}
+.size button{min-width:44px;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 15px Archivo,sans-serif;cursor:pointer}
+.size button[aria-pressed=true]{background:#fff;color:var(--navy)}
+@media(max-width:900px){.tools{position:static}}
+</style>
+<div class="tools">
+  <div class="wrap">
+    <nav class="jump" aria-label="Sections on this page">
+      <a href="#why">Why it floods</a><a href="#timeline">Timeline</a><a href="#drain">Drain model</a><a href="#pond">Pond model</a><a href="#solutions">Solutions</a><a href="#money">Spending</a><a href="#quiz">Quiz</a><a href="#ready">Be ready</a><a href="#words">Key words</a>
+    </nav>
+    <div class="size" role="group" aria-label="Text size"><span>Text size</span><button data-z="1" aria-pressed="true">A</button><button data-z="1.15" aria-pressed="false" style="font-size:18px">A+</button><button data-z="1.3" aria-pressed="false" style="font-size:21px">A++</button></div>
+  </div>
+</div>
+
+<style>
+.facts{background:var(--clay);color:#1c1108;padding:28px 0}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.facts b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.05}
+.facts span{font-size:15px;display:block;margin-top:6px}
+@media(max-width:820px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{padding:64px 0}
+.lede{font-size:18px;color:var(--soft)}
+.shd{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.say{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:600 14px Archivo,sans-serif;cursor:pointer;flex:none}
+.say.on{background:var(--acc);border-color:var(--acc);color:#1a0d04}
+.short{border-left:5px solid var(--sea);background:var(--teal2);padding:12px 16px;border-radius:0 12px 12px 0;font-weight:600;max-width:70ch;margin:0 0 20px}
+.short b{color:var(--sea)}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:2px dotted var(--sea);cursor:help}
+#tip{position:absolute;z-index:60;max-width:300px;background:var(--navy);color:#fff;padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#tip[hidden]{display:none}
+</style>
+<div class="facts">
+  <div class="wrap">
+    <div><b>300mm+</b><span>of rain in one day in December 2021, about a whole month of rain</span></div>
+    <div><b>54 people</b><span>moved to a relief centre after the 1 December 2026 flash flood in Taman Rashna, Klang</span></div>
+    <div><b>29 projects</b><span>in the RM36mil drain programme by <button class="term" data-k="mbdk">MBDK</button>, due by mid-2027</span></div>
+    <div><b>RM127mil</b><span>for Klang flood work from 2026 to 2030, including a flood warning system</span></div>
+  </div>
+</div>
+
+<style>
+.causes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.cause{background:var(--card);border-radius:16px;overflow:hidden}
+.cause button{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;width:100%;padding:18px 20px;cursor:pointer;font-weight:700;font-size:19px;min-height:64px}
+.cause button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.cause svg{flex:none}
+.cause .chev{margin-left:auto;transition:transform .2s}
+.cause [aria-expanded=true] .chev{transform:rotate(180deg)}
+.cause .body{padding:0 20px 18px 78px}
+.cause .body[hidden]{display:none}
+@media(max-width:700px){.causes{grid-template-columns:minmax(0,1fr)}.cause .body{padding-left:20px}}
+</style>
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="shd"><h2>Why Klang floods: water arrives faster than it can leave</h2><button class="say" data-s="why" aria-label="Listen to this section">▶ Listen</button></div>
+    <p class="short"><b>In short:</b> A flash flood happens when heavy rain falls faster than drains, rivers and ponds can carry it away. Tap each reason to learn more.</p>
+    <div class="causes" id="causes"></div>
+  </div>
+</section>
+
+<style>
+.tl{background:var(--teal2);padding:60px 0}
+.dates{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
+.dates button{flex:none;scroll-snap-align:start;min-height:56px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer;text-align:left}
+.dates button small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.dates button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.dates button[aria-pressed=true] small{color:#cfe5e1}
+.tlcard{background:var(--bg);border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.depth{width:84px;height:120px;border-radius:12px;background:#e9e2d0;position:relative;overflow:hidden}
+.depth i{position:absolute;left:0;right:0;bottom:0;background:#3d9bd0}
+.depth span{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:12px;font-weight:700;color:#2b3a40}
+.tlcard h3{font-size:22px}
+@media(max-width:600px){.tlcard{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tl" id="timeline">
+  <div class="wrap">
+    <div class="shd"><h2>Klang keeps flooding: a timeline</h2><button class="say" data-s="timeline" aria-label="Listen to this section">▶ Listen</button></div>
+    <p class="short"><b>In short:</b> These are not one-off disasters. Floods have come back year after year, often after just an hour or two of heavy rain.</p>
+    <div class="dates" id="dates" aria-label="Flood events"></div>
+    <div class="tlcard" id="tlcard" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.model{padding:60px 0}
+.model .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:center}
+.ctl{margin:18px 0}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px;gap:12px}
+.ctl input{width:100%;accent-color:var(--acc);height:32px}
+.out{font-size:18px;font-weight:600;min-height:3em}
+.model svg{width:100%;height:auto;border-radius:16px}
+.note{font-size:14px;color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media(max-width:820px){.model .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="model" id="drain">
+  <div class="wrap">
+    <div>
+      <div class="shd"><h2>Try it: why a blocked drain floods the street</h2><button class="say" data-s="drain" aria-label="Listen to this section">▶ Listen</button></div>
+      <p class="short"><b>In short:</b> The same storm can be harmless or a flood. It depends on how clean the drain is.</p>
+      <div class="ctl"><label for="rain">How hard is it raining? <span id="rainv"></span></label><input id="rain" type="range" min="10" max="120" value="50"></div>
+      <div class="ctl"><label for="blk">How blocked is the drain by rubbish and sand? <span id="blkv"></span></label><input id="blk" type="range" min="0" max="80" value="0"></div>
+      <p class="out" id="exout" aria-live="polite"></p>
+      <p class="note">This is a simple model to show the idea. It is not real engineering data.</p>
+    </div>
+    <svg viewBox="0 0 400 230" role="img" aria-label="Cross-section of a road and a roadside drain. Water fills the drain and spills onto the road when the drain cannot cope." style="background:#6f8f8f">
+      <g id="exrain" stroke="#dfeff5" stroke-width="2" stroke-linecap="round" opacity=".75"></g>
+      <rect x="0" y="120" width="290" height="110" fill="#4b555a"/><rect x="0" y="116" width="290" height="6" fill="#8b9599"/><rect x="360" y="120" width="40" height="110" fill="#7a8a5a"/>
+      <path d="M290 120v90h70v-90" fill="#2c3438"/>
+      <rect id="dw" x="290" y="210" width="70" height="0" fill="#3d9bd0"/>
+      <g id="trash"></g>
+      <rect id="fw" x="0" y="120" width="400" height="0" fill="#3d9bd0" opacity=".8"/>
+      <g fill="#e8e2cf"><rect x="40" y="40" width="70" height="76"/><rect x="150" y="56" width="80" height="60"/></g>
+      <g fill="#2b3a40"><rect x="66" y="84" width="20" height="32"/><rect x="178" y="84" width="22" height="32"/></g>
+      <g font-family="Archivo,sans-serif" font-size="13" font-weight="600" fill="#fff"><text x="296" y="226">Drain</text><text x="8" y="140">Road</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="model" id="pond" style="background:var(--teal2)">
+  <div class="wrap">
+    <div>
+      <div class="shd"><h2>Try it: what a retention pond does</h2><button class="say" data-s="pond" aria-label="Listen to this section">▶ Listen</button></div>
+      <p class="short"><b>In short:</b> A <button class="term" data-k="retention">retention pond</button> catches storm water and lets it out slowly. The river then rises less, so it is less likely to burst its banks.</p>
+      <p>Choose a pond size and watch the water flowing into the river during a three-hour storm.</p>
+      <div class="seg" role="group" aria-label="Pond size" id="psize"></div>
+      <p class="out" id="pout" aria-live="polite" style="margin-top:16px"></p>
+      <p class="note">This is a simple model to show the idea. It is not real river data.</p>
+    </div>
+    <svg id="hyd" viewBox="0 0 420 260" role="img" aria-label="Chart of water flow into the river over 12 hours, with and without a retention pond, and a danger line" style="background:var(--bg)"></svg>
+  </div>
+</section>
+
+<style>
+.tabbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 20px}
+.tabbar button{min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Archivo,sans-serif;cursor:pointer}
+.tabbar button[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel[hidden]{display:none}
+.sol{background:var(--card);border-radius:16px;padding:20px 22px}
+.sol h3{display:flex;gap:10px;align-items:center}
+.sol p{margin:0}
+@media(max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="solutions">
+  <div class="wrap">
+    <div class="shd"><h2>Solutions work best in three layers</h2><button class="say" data-s="solutions" aria-label="Listen to this section">▶ Listen</button></div>
+    <p class="short"><b>In short:</b> No single project stops flash floods. Klang needs big projects, a community that keeps drains clear, and homes that are ready. Choose a layer.</p>
+    <div class="tabbar" role="tablist" aria-label="Who can help" id="soltabs"></div>
+    <div id="solpanels"></div>
+  </div>
+</section>
+
+<style>
+.inv{background:var(--teal);color:#fff;padding:60px 0}
+.inv p{color:#d8ebe7}.inv .short{background:rgba(255,255,255,.08);color:#fff}.inv .short b{color:#8fe0cf}
+.bars{margin-top:24px;display:grid;gap:16px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:center}
+.bar .t b{font-size:22px;display:block}.bar .t span{font-size:15px;color:#cfe5e1}
+.bar .track{background:rgba(255,255,255,.12);border-radius:8px;height:22px}
+.bar .fill{background:var(--acc);height:100%;border-radius:8px;min-width:4px;transition:width .8s}
+@media(max-width:700px){.bar{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="inv" id="money">
+  <div class="wrap">
+    <div class="shd"><h2>What is being spent to protect Klang</h2><button class="say" data-s="money" aria-label="Listen to this section">▶ Listen</button></div>
+    <p class="short"><b>In short:</b> Hundreds of millions of ringgit are going into ponds, drains and pumps. Bar length is to scale.</p>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<style>
+.quiz{background:var(--card);border-radius:20px;padding:28px;max-width:760px}
+.qn{font-size:14px;font-weight:600;color:var(--soft)}
+.qq{font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.3;margin:6px 0 18px}
+.qb{display:flex;gap:10px;flex-wrap:wrap}
+.qb button{min-height:52px;min-width:120px;font-size:18px}
+.qf{margin-top:18px;padding:14px 16px;border-radius:12px;font-size:17px}
+.qf.ok{background:#d7f1e6;color:#0d3b2c}.qf.no{background:#ffe1d3;color:#4a1a05}
+.qf[hidden]{display:none}
+.qbar{height:8px;border-radius:6px;background:var(--line);margin:10px 0 0}.qbar i{display:block;height:100%;border-radius:6px;background:var(--sea)}
+</style>
+<section class="sec" id="quiz">
+  <div class="wrap">
+    <div class="shd"><h2>Myth or fact?</h2><button class="say" data-s="quiz" aria-label="Listen to this section">▶ Listen</button></div>
+    <p class="short"><b>In short:</b> Six quick questions. Test what you know about staying safe in a flash flood.</p>
+    <div class="quiz" id="quizbox" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.ready{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{border-bottom:1px solid var(--line)}
+.chk label{display:flex;gap:14px;align-items:flex-start;padding:14px 4px;cursor:pointer;min-height:44px}
+.chk input{width:26px;height:26px;flex:none;accent-color:var(--teal);margin-top:2px}
+.prog{font-size:44px;font-weight:800;color:var(--acc);line-height:1}
+.sos{background:var(--acc);color:#1a0d04;border-radius:18px;padding:24px;margin-top:24px}
+.sos b{font-size:48px;display:block;line-height:1}
+@media(max-width:820px){.ready{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="ready" style="background:var(--teal2)">
+  <div class="wrap ready">
+    <div>
+      <div class="shd"><h2>Is your family flood-ready?</h2><button class="say" data-s="ready" aria-label="Listen to this section">▶ Listen</button></div>
+      <p class="short"><b>In short:</b> Tick off what you have done. Your ticks are saved in this browser.</p>
+      <p><span class="prog" id="prog">0/7</span> done</p>
+      <div class="sos"><b>999</b>In danger from rising water? Call 999 straight away. Never walk or drive through moving floodwater.</div>
+    </div>
+    <ul class="chk" id="chk"></ul>
+  </div>
+</section>
+
+<style>
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.words div{background:var(--card);border-radius:14px;padding:16px 18px}
+.words b{display:block;font-size:18px;margin-bottom:4px}
+@media(max-width:860px){.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.words{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="words">
+  <div class="wrap">
+    <div class="shd"><h2>Key words, explained</h2><button class="say" data-s="words" aria-label="Listen to this section">▶ Listen</button></div>
+    <p class="short"><b>In short:</b> Words with a dotted line on this page can be tapped for a quick meaning. Here they all are in one place.</p>
+    <div class="words" id="wordlist"></div>
+  </div>
+</section>
+
+<style>
+.play-cta{background:var(--clay);color:#1c1108;padding:48px 0}
+.play-cta .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.play-cta h2{margin:0}
+.src{padding-top:40px;padding-bottom:56px;font-size:14px;color:var(--soft)}
+.src summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.src ul{padding-left:1.1em}.src li{margin-bottom:6px}
+</style>
+<div class="play-cta">
+  <div class="wrap">
+    <h2>Think you can keep a taman dry?</h2>
+    <a class="btn" href="#play" style="background:var(--teal);color:#fff">Play Guide the Flow</a>
+  </div>
+</div>
+<div class="src wrap">
+  <details>
+    <summary>Sources</summary>
+    <ul id="srclist"></ul>
+  </details>
+</div>
+</div>
+</section>
+
+<!-- ===================== PLAY ===================== -->
+<section id="play" class="view" hidden>
+<style>
+.gamebg{background:var(--teal);color:#fff;padding:28px 0 48px;min-height:80vh}
+.gamebg p{color:#d8ebe7}
+.ghead{display:flex;gap:16px;justify-content:space-between;align-items:end;flex-wrap:wrap;margin-bottom:16px}
+.ghead h1{margin:0}
+.levels{display:flex;gap:6px;flex-wrap:wrap}
+.levels button{min-width:48px;min-height:48px;border-radius:12px;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer;padding:4px 10px;line-height:1.1}
+.levels button.on{background:#fff;color:var(--teal);border-color:#fff}
+.levels small{display:block;font-size:11px;font-weight:600;opacity:.85;letter-spacing:1px}
+.cab{background:#0a2f2b;border-radius:22px;padding:14px;box-shadow:0 0 0 4px #b9824f inset,0 14px 40px rgba(0,0,0,.35)}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:6px 6px 14px}
+.hud div{font-size:13px;color:#cfe5e1}
+.hud b{display:block;font-size:17px;color:#fff}
+.meter{height:10px;background:rgba(255,255,255,.15);border-radius:6px;margin-top:6px;position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:#4ab3ec;border-radius:6px}
+.meter u{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.stage{position:relative}
+#game{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 240px);margin:0 auto;border-radius:12px;touch-action:none;cursor:crosshair;background:#2c1e16}
+.gbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 6px 2px}
+.gbar .hint{flex:1 1 280px;margin:0;font-size:15px;color:#d8ebe7}
+.gbar .hint b{color:#fff}
+.modal{position:absolute;inset:0;display:grid;place-items:center;background:rgba(4,22,20,.72);border-radius:12px;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:#fff;color:#14232a;border-radius:18px;padding:24px;max-width:460px;width:100%}
+.mbox h2{font-size:28px}
+.stars{display:flex;gap:6px;margin-bottom:10px}
+.badges{list-style:none;padding:0;margin:0 0 14px}
+.badges li{display:flex;gap:8px;align-items:center;padding:3px 0}
+.badges li.no{opacity:.45}
+.fact{background:#e2efec;border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:16px}
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
+.howto div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
+.howto svg{grid-row:span 2}
+.howto b{font-size:17px;color:#fff}
+.howto p{margin:0;font-size:15px}
+@media(max-width:900px){.howto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.howto{grid-template-columns:minmax(0,1fr)}.mbox{padding:16px}.mbox h2{font-size:22px}.fact{font-size:14px}}
+</style>
+<div class="gamebg">
+  <div class="wrap">
+    <div class="ghead">
+      <div>
+        <h1>Guide the Flow</h1>
+        <p style="margin:6px 0 0">Dig channels, use pipes and watergates, and lead stormwater into the retention pond. Water the plants on the way, and keep homes dry.</p>
+      </div>
+      <div class="levels" id="levels" aria-label="Choose level"></div>
+    </div>
+    <div class="cab">
+      <div class="hud">
+        <div>Retention pond <b id="h-pond">0%</b><div class="meter"><i id="m-pond" style="width:0"></i><u id="m-goal"></u></div></div>
+        <div>Plants watered<b id="h-plant"></b></div>
+        <div>Homes kept dry<b id="h-home"></b></div>
+        <div>Rain left<b id="h-rain"></b><div class="meter"><i id="m-rain" style="width:100%;background:#cfe6ee"></i></div></div>
+      </div>
+      <div class="stage">
+        <canvas id="game" aria-label="Game board. Drag to dig through the soil. Tap a watergate wheel to open or close it."></canvas>
+        <div class="modal" id="modal" hidden>
+          <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
+            <h2 id="mt"></h2>
+            <div class="stars" id="mstars"></div>
+            <ul class="badges" id="mbadges"></ul>
+            <div class="fact" id="mfact"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn" id="mnext"></button>
+              <button class="btn ghost" id="mretry" style="color:#14514b">Play again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gbar">
+        <p class="hint" id="hint"></p>
+        <button class="btn" id="go">Start the rain</button>
+        <button class="btn ghost" id="restart">Restart</button>
+      </div>
+    </div>
+    <div class="howto">
+      <div><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#9a6538"/><path d="M8 30c6-10 12-4 24-20" stroke="#2c1e16" stroke-width="7" stroke-linecap="round" fill="none"/></svg><b>Dig</b><p>Drag across the brown soil. Grey concrete cannot be dug.</p></div>
+      <div><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#466e74"/><path d="M8 12h14v18h10" stroke="#9cc6c9" stroke-width="7" fill="none"/></svg><b>Pipes</b><p>Water that falls into a pipe's funnel comes out the other end.</p></div>
+      <div><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e0412b"/><circle cx="20" cy="20" r="10" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 10v20M10 20h20" stroke="#fff" stroke-width="3"/></svg><b>Watergates</b><p>Tap a wheel to open or close a gate. Red is closed, green is open.</p></div>
+      <div><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#3a7d44"/><path d="M20 32V16M20 22c-6 0-9-4-9-8 5 0 9 3 9 8zm0-2c5 0 9-3 9-8-5 0-9 3-9 8z" stroke="#c9f2b8" stroke-width="2.5" fill="#c9f2b8"/></svg><b>Plants and rubbish</b><p>Water the 3 rain-garden plants for 3 stars. Swipe away rubbish that blocks drains.</p></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="view" hidden>
+<style>
+.ab-hero{background:#f6f6f6;color:#23253a}
+.ab-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px}
+.ab-hero img{width:100%;height:auto;display:block;border-radius:18px}
+.ab-hero p{font-size:18px;color:#3c4058}
+.ab-hero .kick{font-weight:700;color:#2f9e8b;font-size:16px;margin-bottom:8px}
+.course{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--navy);color:#fff}
+.course div{padding:22px 20px;border-right:1px solid rgba(255,255,255,.12)}
+.course small{display:block;color:#b8bfd6;font-size:14px}
+.course b{font-size:20px}
+@media(max-width:820px){.ab-hero .wrap{grid-template-columns:minmax(0,1fr)}.course{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="ab-hero">
+  <div class="wrap">
+    <div>
+      <p class="kick">About us</p>
+      <h1>We are Group 7, and this is FloodWorks Klang</h1>
+      <p>FloodWorks Klang is our YFP326 Screen Advocacy assignment. We are students from the School of Communication, Universiti Sains Malaysia (USM), and our project focuses on the flash floods that keep happening in Klang.</p>
+      <p>Screen advocacy means using screens to push for change. We use this website, a game and our Instagram page to help people understand flash floods and act before the next storm.</p>
+    </div>
+    <img src="logo-1280x640.png" width="1280" height="640" alt="FloodWorks Klang logo: a balance scale above a house roof, with green waves of water below">
+  </div>
+</div>
+<div class="course">
+  <div><small>Course</small><b>YFP326 Screen Advocacy</b></div>
+  <div><small>Group</small><b>Group 7</b></div>
+  <div><small>School</small><b>School of Communication, USM</b></div>
+  <div><small>Focus</small><b>Flash floods in Klang</b></div>
+</div>
+
+<style>
+.sdgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.sdg{border-radius:20px;overflow:hidden;background:var(--card)}
+.sdg header{color:#fff;padding:22px 24px;display:flex;gap:18px;align-items:center}
+.sdg header b{font-size:56px;font-weight:800;line-height:1}
+.sdg header h3{font-size:24px;margin:0}
+.sdg header p{margin:4px 0 0;color:rgba(255,255,255,.9);font-size:15px}
+.sdg .in{padding:20px 24px}
+.tg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin-bottom:14px}
+.tg span{font-weight:800;font-size:15px;border-radius:8px;padding:4px 8px;height:fit-content;color:#fff}
+.tg p{margin:0}
+.link{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.link b{display:block;margin-bottom:4px}
+@media(max-width:820px){.sdgs{grid-template-columns:minmax(0,1fr)}}
+.made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.made a,.made div{display:block;text-decoration:none;background:var(--teal);color:#fff;border-radius:18px;padding:22px}
+.made b{display:block;font-size:20px;margin-bottom:6px}
+.made p{margin:0;color:#d8ebe7}
+@media(max-width:760px){.made{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <h2>Our project supports two UN Sustainable Development Goals</h2>
+    <p class="lede">The Sustainable Development Goals (SDGs) are 17 goals agreed by United Nations member countries for 2030. Flash floods sit right where two of them meet: safer cities and climate action.</p>
+    <div class="sdgs">
+      <article class="sdg">
+        <header style="background:#f99d26;color:#2a1600"><b>11</b><div><h3>Sustainable cities and communities</h3><p style="color:#3a2205">Make cities and towns inclusive, safe, resilient and sustainable.</p></div></header>
+        <div class="in">
+          <div class="tg"><span style="background:#b86a00">11.5</span><p>By 2030, greatly reduce the deaths, the number of people affected and the economic losses caused by disasters, including water-related disasters like floods, with a focus on protecting poor and vulnerable people.</p></div>
+          <div class="tg"><span style="background:#b86a00">11.b</span><p>Increase the number of cities with joined-up plans for resilience and disaster risk management.</p></div>
+          <div class="link"><b>How FloodWorks Klang connects</b>We show how retention ponds, better drains and community clean-ups protect Klang's neighbourhoods, and help families prepare with a flood-ready checklist.</div>
+        </div>
+      </article>
+      <article class="sdg">
+        <header style="background:#3f7e44"><b>13</b><div><h3>Climate action</h3><p>Take urgent action to combat climate change and its impacts.</p></div></header>
+        <div class="in">
+          <div class="tg"><span style="background:#3f7e44">13.1</span><p>Strengthen resilience and the ability to adapt to climate-related hazards and natural disasters.</p></div>
+          <div class="tg"><span style="background:#3f7e44">13.3</span><p>Improve education, awareness and people's ability to deal with climate change, including adapting, reducing impacts and early warning.</p></div>
+          <div class="link"><b>How FloodWorks Klang connects</b>Rain in Klang is getting more intense. Our website, game and Instagram raise awareness of flood risk, early warnings and what each person can do, which is the heart of target 13.3.</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--teal2)">
+  <div class="wrap">
+    <h2>What we made</h2>
+    <div class="made">
+      <a href="#learn"><b>This website</b><p>Plain-language facts, interactive models, a quiz and a checklist about flash floods in Klang.</p></a>
+      <a href="#play"><b>Guide the Flow</b><p>A water puzzle game where you dig, use pipes and watergates to save a taman from flooding.</p></a>
+      <a href="https://www.instagram.com/floodworks_klang/" target="_blank" rel="noopener"><b>@floodworks_klang</b><p>Our Instagram campaign, with tips and updates for the people of Klang.</p></a>
+    </div>
+  </div>
+</section>
+</section>
+</main>
+
+<style>
+.foot{background:var(--navy);color:#fff;padding:40px 0}
+.foot .wrap{display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.ig{display:flex;align-items:center;gap:14px;text-decoration:none}
+.ig svg{flex:none}
+.ig small{display:block;font-size:14px;color:#b8bfd6}
+.ig b{font-size:clamp(22px,3vw,30px);font-weight:800}
+.fr{display:flex;align-items:center;gap:14px}
+.fr .mk{width:52px;height:52px;border-radius:12px;background:#f6f6f6;display:grid;place-items:center;flex:none}
+.fr img{width:42px;height:auto}
+.fr p{margin:0;font-size:14px;color:#b8bfd6}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <a class="ig" href="https://www.instagram.com/floodworks_klang/" target="_blank" rel="noopener">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="12" fill="none" stroke="#ff6a1a" stroke-width="4"/><circle cx="24" cy="24" r="9" fill="none" stroke="#ff6a1a" stroke-width="4"/><circle cx="35" cy="13" r="2.6" fill="#ff6a1a"/></svg>
+      <span><small>Follow us on Instagram</small><b>@floodworks_klang</b></span>
+    </a>
+    <div class="fr"><span class="mk"><img src="logo-mark.png" alt=""></span><p>FloodWorks Klang · YFP326 Screen Advocacy, Group 7<br>School of Communication, Universiti Sains Malaysia</p></div>
+  </div>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- routing ---------- */
+const VIEWS=['learn','play','about'];
+let view='learn';
+function route(){
+  const h=location.hash.slice(1);
+  view=VIEWS.includes(h)?h:'learn';
+  $$('.view').forEach(v=>v.hidden=v.id!==view);
+  VIEWS.forEach(v=>{const a=$('#t-'+v);if(v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  stopSpeech();
+  if(view==='learn'&&h&&h!=='learn'){const el=document.getElementById(h);if(el)el.scrollIntoView()}else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---------- glossary ---------- */
+const WORDS={
+  retention:['Retention pond','A big pond (kolam takungan) that stores rainwater during a storm and lets it out slowly, so drains and rivers are not overwhelmed.'],
+  osd:['Detention pond (OSD)','A smaller pond or tank on a building site that holds rain run-off for a short time. OSD means on-site detention.'],
+  rtb:['RTB','Rancangan Tebatan Banjir, or Flood Mitigation Plan: a large flood protection project, usually run by JPS.'],
+  jps:['JPS','Jabatan Pengairan dan Saliran, the Department of Irrigation and Drainage. It looks after rivers and large drains.'],
+  mbdk:['MBDK','Majlis Bandaraya Diraja Klang, the Klang Royal City Council. It looks after local drains, roads and rubbish.'],
+  pps:['PPS','Pusat Pemindahan Sementara: a temporary relief centre where flood victims can stay safely.'],
+  runoff:['Run-off','Rainwater that flows over roofs, roads and concrete instead of soaking into the ground.'],
+  desilt:['Desilting','Removing the sand and mud that build up at the bottom of drains and rivers.'],
+  gotong:['Gotong-royong','Neighbours working together for the community, for example cleaning the drains in their taman.'],
+  flash:['Flash flood','A flood that rises very fast, within minutes or a few hours of heavy rain.']
+};
+$('#wordlist').innerHTML=Object.values(WORDS).map(([t,d])=>`<div><b>${t}</b>${d}</div>`).join('');
+const tip=$('#tip');let tipFor=null;
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.term');
+  if(!t){if(!e.target.closest('#tip')){tip.hidden=true;tipFor=null}return}
+  if(tipFor===t){tip.hidden=true;tipFor=null;return}
+  const [w,d]=WORDS[t.dataset.k];tip.innerHTML=`<b>${w}</b><br>${d}`;tip.hidden=false;tipFor=t;
+  const r=t.getBoundingClientRect(),tw=Math.min(300,innerWidth-24);
+  tip.style.left=Math.max(12,Math.min(innerWidth-tw-12,r.left+scrollX))+'px';tip.style.top=(r.bottom+scrollY+8)+'px';
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'){tip.hidden=true;tipFor=null}});
+
+/* ---------- text size ---------- */
+function setZoom(z){$('#zoomer').style.zoom=z;$$('.size button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.z===z)));store.set('fwk-zoom',z)}
+$$('.size button').forEach(b=>b.addEventListener('click',()=>setZoom(+b.dataset.z)));
+setZoom(store.get('fwk-zoom',1));
+
+/* ---------- read aloud ---------- */
+const synth=window.speechSynthesis;
+function resetSay(){$$('.say.on').forEach(b=>{b.classList.remove('on');b.textContent='▶ Listen'})}
+function stopSpeech(){try{synth&&synth.cancel()}catch(e){}resetSay()}
+if(!synth)$$('.say').forEach(b=>b.hidden=true);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.say');if(!b||!synth)return;
+  const was=b.classList.contains('on');stopSpeech();if(was)return;
+  const sec=document.getElementById(b.dataset.s);
+  const txt=[...sec.querySelectorAll('h2,h3,p,li,.cause button,.tlcard,.words div,.qq')].filter(n=>n.offsetParent!==null&&!n.closest('.say')).map(n=>n.textContent.trim()).join('. ');
+  try{const u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';u.rate=.95;u.onend=resetSay;b.classList.add('on');b.textContent='■ Stop';synth.speak(u)}catch(err){resetSay()}
+});
+
+/* ---------- causes ---------- */
+const CAUSES=[
+  ['Rain heavier than the drains were built for','Short, very heavy thunderstorms drop more water than many old drains can carry. Engineers in Selangor now design flood projects using the latest rainfall data, because rain is getting more intense.','<path d="M8 18a8 8 0 0 1 15-4 6 6 0 1 1 3 11H10a6 6 0 0 1-2-7z" fill="#5d8a9a"/><path d="M12 30l-2 5M19 30l-2 5M26 30l-2 5" stroke="#3d9bd0" stroke-width="3" stroke-linecap="round"/>'],
+  ['Rubbish and sand block the drains','Plastic, food waste and sand fill up drains so they carry less water. Research on the Klang River basin links more people and more rubbish in drains to more flash floods.','<rect x="6" y="18" width="32" height="18" rx="3" fill="#5e6a6f"/><rect x="10" y="22" width="8" height="8" rx="2" fill="#ff6a1a"/><rect x="20" y="24" width="7" height="7" rx="2" fill="#ffd166"/><rect x="28" y="22" width="6" height="9" rx="2" fill="#eee"/>'],
+  ['An old town with old plans','Klang is an old city. Its drains and retention ponds were planned for a smaller town. In 2025, officials said outdated development plans and drains are why the same areas keep flooding.','<rect x="6" y="14" width="12" height="22" fill="#e9c46a"/><rect x="18" y="8" width="12" height="28" fill="#e8e2cf"/><rect x="30" y="16" width="10" height="20" fill="#8fb8a8"/>'],
+  ['Low land between the river and the sea','Much of Klang is low-lying, near Sungai Klang and the coast. In December 2021, very heavy rain came together with a high tide of 4.5 to 5.5 metres, so water had nowhere to go.','<path d="M4 24c6-4 10 4 16 0s10-4 16 0 6 2 8 0v14H4z" fill="#3d9bd0"/><path d="M4 30c6-4 10 4 16 0s10-4 16 0 6 2 8 0v8H4z" fill="#1d5f86"/>']
+];
+$('#causes').innerHTML=CAUSES.map(([t,d,ic],i)=>`<div class="cause"><button aria-expanded="false" aria-controls="c${i}"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--teal2)"/>${ic}</svg>${t}<svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></button><div class="body" id="c${i}" hidden><p>${d}</p></div></div>`).join('');
+$('#causes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));document.getElementById(b.getAttribute('aria-controls')).hidden=open});
+$('#causes button').click();
+
+/* ---------- timeline ---------- */
+const EVENTS=[
+  ['Dec 2021','Klang Valley floods',85,'Over 300mm of rain fell in a single day, about a month of rain, while a high tide of 4.5 to 5.5 metres stopped water from draining to the sea. Klang and nearby Taman Sri Muda were among the worst-hit areas in Selangor.','Water rose above roofs in the worst areas'],
+  ['29 Nov 2022','Taman Meru Jaya',20,'A long downpour flooded Taman Meru Jaya and Jalan Kassim in Meru. About 18 homes were affected, and clogged drains were blamed for making it worse.','About 1 foot deep'],
+  ['25 Nov 2024','Parts of Klang town',8,'Just one hour of thunderstorm, starting at about 4.15pm, left parts of Klang under ankle-deep water.','Ankle deep'],
+  ['5 Jan 2025','Jalan Tengku Kelana',14,'A heavy evening downpour turned a road next to busy Jalan Tengku Kelana into what looked like a river. Flash floods are not only a monsoon problem.','Road like a river'],
+  ['Oct 2025','A state inquiry',0,'A Selangor state select committee (Selcat) hearing looked into why Klang floods so often. Officials pointed to outdated development plans and drains, and RM127mil was allocated for 2026 to 2030.','An inquiry, not a flood'],
+  ['1 Dec 2026','Taman Rashna',35,'Heavy rain from about 4.45pm sent water above knee level in parts of Klang. 54 people from 14 families went to a relief centre (PPS), and JPS used mobile pumps.','Above knee level']
+];
+let ev=EVENTS.length-1;
+function renderTL(){
+  $('#dates').innerHTML=EVENTS.map((e,i)=>`<button aria-pressed="${i===ev}" data-i="${i}">${e[0]}<small>${e[1]}</small></button>`).join('');
+  const [d,p,lvl,txt,lab]=EVENTS[ev];
+  $('#tlcard').innerHTML=`<div class="depth" aria-hidden="true"><i style="height:${lvl}%"></i><span>Water</span></div><div><h3>${d}: ${p}</h3><p style="margin:0 0 6px;font-weight:600;color:var(--sea)">${lab}</p><p style="margin:0">${txt}</p></div>`;
+}
+$('#dates').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ev=+b.dataset.i;renderTL()});
+$('#dates').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ev=(ev+(e.key==='ArrowRight'?1:-1)+EVENTS.length)%EVENTS.length;renderTL();$('#dates').children[ev].focus();$('#dates').children[ev].scrollIntoView({block:'nearest',inline:'nearest'})}});
+renderTL();
+
+/* ---------- drain model ---------- */
+const rain=$('#rain'),blk=$('#blk');
+function ex(){
+  const r=+rain.value,b=+blk.value,cap=70*(1-b/100),over=Math.max(0,r-cap),depth=Math.min(60,over*.9);
+  const word=r<30?'light rain':r<70?'heavy rain':'a very heavy storm';
+  $('#rainv').textContent=r+' mm/hr';$('#blkv').textContent=b+'%';
+  const fill=Math.min(1,r/Math.max(cap,1))*90;
+  $('#dw').setAttribute('y',210-fill);$('#dw').setAttribute('height',fill);
+  $('#fw').setAttribute('y',120-depth);$('#fw').setAttribute('height',depth);
+  let s='';for(let i=0;i<Math.round(r/6);i++){const x=(i*53)%400,y=(i*37)%100;s+=`<line x1="${x}" y1="${y}" x2="${x-5}" y2="${y+14}"/>`}
+  $('#exrain').innerHTML=s;
+  let t='';for(let i=0;i<Math.round(b/10);i++){t+=`<rect x="${294+(i*17)%58}" y="${196-Math.floor(i/4)*12}" width="10" height="9" rx="2" fill="${['#ff6a1a','#ffd166','#f4f4f4','#8a6a4a'][i%4]}"/>`}
+  $('#trash').innerHTML=t;
+  $('#exout').textContent=over>0
+    ?`Flood! With ${word} (${r} mm/hr), the drain can only carry about ${Math.round(cap)} mm/hr. The street floods about ${Math.round(depth/2)} cm deep.`
+    :`Safe. The drain can carry about ${Math.round(cap)} mm/hr, so ${word} (${r} mm/hr) drains away.`;
+}
+rain.addEventListener('input',ex);blk.addEventListener('input',ex);ex();
+
+/* ---------- pond model ---------- */
+const PS=[['No pond',0],['Small pond',.8],['Medium pond',1.8],['Large pond',3.5]];
+let ps=0;
+function hydro(K){
+  const dt=.05,pts=[];let S=0;
+  for(let t=0;t<=12;t+=dt){const I=100*Math.exp(-(((t-3)/1.1)**2));let O;if(K===0)O=I;else{O=S/K;S+=(I-O)*dt}pts.push([t,O])}
+  return pts;
+}
+function drawPond(){
+  const K=PS[ps][1],base=hydro(0),cur=hydro(K),peak=Math.max(...cur.map(p=>p[1])),danger=60;
+  const X=t=>40+t/12*360,Y=v=>220-v/110*190;
+  const path=a=>a.map(([t,v],i)=>(i?'L':'M')+X(t).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+  const area=a=>path(a)+`L${X(12)} ${Y(0)}L${X(0)} ${Y(0)}Z`;
+  const over=peak>danger;
+  $('#hyd').innerHTML=`<g font-family="Archivo,sans-serif" font-size="12" fill="currentColor" style="color:var(--soft)">
+    ${[0,3,6,9,12].map(h=>`<text x="${X(h)}" y="242" text-anchor="middle">${h}h</text>`).join('')}
+    <text x="40" y="18">Water flowing into Sungai Klang</text></g>
+    <line x1="40" y1="${Y(0)}" x2="400" y2="${Y(0)}" stroke="var(--line)" stroke-width="2"/>
+    ${K?`<path d="${path(base)}" fill="none" stroke="#9aa7ab" stroke-width="2" stroke-dasharray="5 5"/><text x="${X(3)+20}" y="${Y(100)+4}" font-family="Archivo,sans-serif" font-size="12" fill="#7d8b8f">without pond</text>`:''}
+    <path d="${area(cur)}" fill="#3d9bd0" opacity=".35"/><path d="${path(cur)}" fill="none" stroke="#1d6fa3" stroke-width="3"/>
+    <line x1="40" y1="${Y(danger)}" x2="400" y2="${Y(danger)}" stroke="#e0412b" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <text x="398" y="${Y(danger)-6}" text-anchor="end" font-family="Archivo,sans-serif" font-size="13" font-weight="700" fill="#e0412b">Danger: river bursts its banks</text>`;
+  $('#pout').textContent=K?`${PS[ps][0]}: the peak flow drops by ${Math.round((1-peak/100)*100)}% and comes later. ${over?'The river still goes over the danger line, so Klang would need more than one pond.':'The river stays below the danger line.'}`:'No pond: all the storm water rushes into the river at once and goes over the danger line.';
+}
+$('#psize').innerHTML=PS.map((p,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${p[0]}</button>`).join('');
+$('#psize').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ps=+b.dataset.i;$$('#psize button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===ps)));drawPond()});
+drawPond();
+
+/* ---------- solutions ---------- */
+const ic={pond:'<path d="M4 16c4-3 8 3 12 0s8-3 12 0v6H4z" fill="#3d9bd0"/>',pipe:'<path d="M5 8h10v12h10" stroke="#5d8a9a" stroke-width="5" fill="none"/>',bell:'<path d="M16 5c-5 0-7 4-7 9v5l-3 3h20l-3-3v-5c0-5-2-9-7-9zM13 25a3 3 0 0 0 6 0" fill="#ff6a1a"/>',rain:'<path d="M9 8l-2 5M16 6l-2 5M23 8l-2 5" stroke="#3d9bd0" stroke-width="3" stroke-linecap="round"/><path d="M6 20h20v6H6z" fill="#5e6a6f"/>',bin:'<path d="M9 10h14l-2 16H11zM7 8h18M13 6h6" stroke="#2f9e8b" stroke-width="2.5" fill="none"/>',phone:'<rect x="10" y="4" width="12" height="24" rx="3" fill="none" stroke="#2f9e8b" stroke-width="2.5"/><circle cx="16" cy="23" r="1.5" fill="#2f9e8b"/>',hands:'<circle cx="11" cy="11" r="4" fill="#2f9e8b"/><circle cx="21" cy="11" r="4" fill="#2f9e8b"/><path d="M4 26c0-5 3-8 7-8s7 3 7 8M14 26c0-5 3-8 7-8s7 3 7 8" fill="#2f9e8b"/>',tree:'<path d="M16 28V16" stroke="#7a5a3a" stroke-width="3"/><circle cx="16" cy="12" r="8" fill="#3a9d4a"/>',tank:'<rect x="8" y="8" width="16" height="20" rx="3" fill="#5d8a9a"/><rect x="8" y="16" width="16" height="12" rx="3" fill="#3d9bd0"/>',bag:'<rect x="7" y="10" width="18" height="17" rx="3" fill="#ff6a1a"/><path d="M12 10V7h8v3" stroke="#ff6a1a" stroke-width="2.5" fill="none"/>'};
+const SOL=[
+  ['Government and engineers',[
+    ['pond','Retention and detention ponds','They store storm water and let it out slowly. The RM7.3mil pond at Taman Mutiara Bukit Raja uses pumps to release stored rain towards the Klang River little by little.'],
+    ['pipe','Bigger drains, tanks and pumps','The RM18mil Taman Melawis upgrade holds run-off in a 1,000 cubic metre concrete tank. Three high-capacity pumps were also installed near the Bukit Raja interchange.'],
+    ['rain','Climate-ready design','New Flood Mitigation Plans (<button class="term" data-k="rtb">RTB</button>) use the latest rainfall data, which shows rain getting more intense.'],
+    ['bell','Early warning','Sirens, water-level sensors and a planned Klang flood warning system give people time to move to safety.']]],
+  ['Our community',[
+    ['bin','Nothing goes in the drain','Plastic, food waste, cooking oil and building sand all reduce how much water a drain can carry.'],
+    ['phone','Report blocked drains early','Tell the city council (<button class="term" data-k="mbdk">MBDK</button>) about blocked or broken drains before the rainy season, not during a flood.'],
+    ['hands','Gotong-royong clean-ups','Neighbourhood <button class="term" data-k="gotong">gotong-royong</button> to clear drains makes a real difference in older housing areas.'],
+    ['tree','Protect ponds and green land','Open land soaks up rain. Speak up to keep retention ponds from being sold or built over.']]],
+  ['Every household',[
+    ['tree','Let the ground drink','Grass, rain gardens and paving with gaps soak up rain instead of sending it straight to the drain as <button class="term" data-k="runoff">run-off</button>.'],
+    ['tank','Collect rainwater','A rainwater tank holds roof water during the storm, and gives you free water for plants afterwards.'],
+    ['bag','Pack a flood bag','Documents in a waterproof pouch, a torch, a power bank, medicine and drinking water, ready to grab.'],
+    ['bell','Watch the warnings','Follow MET Malaysia weather warnings and river levels at publicinfobanjir.water.gov.my.']]]
+];
+let st=0;
+$('#soltabs').innerHTML=SOL.map((s,i)=>`<button role="tab" id="tab${i}" aria-controls="pan${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${s[0]}</button>`).join('');
+$('#solpanels').innerHTML=SOL.map((s,i)=>`<div class="panel" role="tabpanel" id="pan${i}" aria-labelledby="tab${i}" ${i?'hidden':''}>${s[1].map(([k,t,d])=>`<div class="sol"><h3><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">${ic[k]}</svg>${t}</h3><p>${d}</p></div>`).join('')}</div>`).join('');
+function selTab(i){st=i;$$('#soltabs button').forEach((b,j)=>{b.setAttribute('aria-selected',String(j===i));b.tabIndex=j===i?0:-1});$$('#solpanels .panel').forEach((p,j)=>p.hidden=j!==i)}
+$('#soltabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)selTab(+b.id.slice(3))});
+$('#soltabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){selTab((st+(e.key==='ArrowRight'?1:2))%3);$('#tab'+st).focus()}});
+
+/* ---------- spending ---------- */
+const spend=[
+  ['RM990.41mil','13 Flood Mitigation Plans (RTB) by Selangor JPS: bunds, culverts, retention ponds, sluice gates and pumps',990.41],
+  ['RM127mil','Klang flood management, 2026 to 2030: drain upgrades and a flood warning system',127],
+  ['RM100mil','Budget 2027: retention ponds and river maintenance in the Klang Valley',100],
+  ['RM36mil','MBDK: 29 projects to stop drains overflowing, due by mid-2027',36],
+  ['RM18mil','Taman Melawis drain upgrade with a 1,000 m³ storage tank',18],
+  ['RM7.3mil','Retention pond at Taman Mutiara Bukit Raja',7.3]
+];
+$('#bars').innerHTML=spend.map(([a,t,v])=>`<div class="bar"><div class="t"><b>${a}</b><span>${t}</span></div><div class="track" role="img" aria-label="${a}"><div class="fill" style="width:${v/990.41*100}%"></div></div></div>`).join('');
+
+/* ---------- quiz ---------- */
+const QUIZ=[
+  ['A big car or a 4x4 can safely drive through floodwater.',false,'Myth. Fast-moving floodwater can push a car off the road or float it away, whatever its size. Turn around and find another route.'],
+  ['Pouring used cooking oil down the drain is fine because it is a liquid.',false,'Myth. Oil cools, hardens and sticks to rubbish, which blocks drains. Let it cool, seal it in a bottle and throw it away, or send it for recycling.'],
+  ['A retention pond stores rainwater during a storm and lets it out slowly afterwards.',true,'Fact. That is how ponds like the one at Taman Mutiara Bukit Raja protect low-lying areas of Klang.'],
+  ['Flash floods in Klang only happen during the monsoon season.',false,'Myth. Klang has had flash floods in January, April, October, November and December, often after just one or two hours of heavy rain.'],
+  ['Grass and soil soak up rain that concrete would send straight into the drain.',true,'Fact. That is why rain gardens, green land and paving with gaps all help to slow flood water down.'],
+  ['If water is entering your home, you should switch off the electricity at the main switch, if you can do it safely.',true,'Fact. Water and electricity are a deadly mix. Never touch switches while standing in water.']
+];
+let qi=0,score=0,answered=false;
+function renderQ(){
+  if(qi>=QUIZ.length){
+    $('#quizbox').innerHTML=`<p class="qn">Finished</p><p class="qq">You got ${score} out of ${QUIZ.length}.</p><p>${score===QUIZ.length?'Perfect score. You are flood-smart!':score>=4?'Great work. Read the solutions above to get them all next time.':'Good try. Read the page again and have another go.'}</p><button class="btn" id="qagain">Try again</button>`;
+    $('#qagain').onclick=()=>{qi=0;score=0;renderQ()};return;
+  }
+  answered=false;
+  const [q]=QUIZ[qi];
+  $('#quizbox').innerHTML=`<p class="qn">Question ${qi+1} of ${QUIZ.length} · Score ${score}</p><div class="qbar"><i style="width:${qi/QUIZ.length*100}%"></i></div><p class="qq">${q}</p><div class="qb"><button class="btn" data-a="1" style="background:var(--sea);color:#fff">Fact</button><button class="btn" data-a="0">Myth</button></div><div class="qf" id="qf" hidden></div>`;
+}
+$('#quizbox').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');
+  if(b&&!answered){answered=true;const right=(b.dataset.a==='1')===QUIZ[qi][1];if(right)score++;const f=$('#qf');f.hidden=false;f.className='qf '+(right?'ok':'no');f.innerHTML=`<b>${right?'Correct!':'Not quite.'}</b> ${QUIZ[qi][2]}<div style="margin-top:12px"><button class="btn" id="qnext">${qi<QUIZ.length-1?'Next question':'See my score'}</button></div>`;$$('.qb button').forEach(x=>x.disabled=true);$('#qnext').focus()}
+  else if(e.target.id==='qnext'){qi++;renderQ()}
+});
+renderQ();
+
+/* ---------- checklist ---------- */
+const items=['Save 999 and the number of your nearest fire station (Bomba) in your phone','Pack a flood bag: documents in a waterproof pouch, torch, power bank, medicine and water','Know your way to higher ground and your nearest relief centre (PPS)','Plan where to move valuables, plugs and the car when heavy rain is forecast','Know where your main electricity switch is','Check the drain outside your house for rubbish and sand','Follow MET Malaysia warnings and river levels at publicinfobanjir.water.gov.my'];
+let ticks=store.get('fwk-ready',[]).filter(i=>i<items.length);
+$('#chk').innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${ticks.includes(i)?'checked':''}><span>${t}</span></label></li>`).join('');
+const prog=()=>{$('#prog').textContent=ticks.length+'/'+items.length};prog();
+$('#chk').addEventListener('change',e=>{const i=+e.target.dataset.i;ticks=e.target.checked?[...new Set([...ticks,i])]:ticks.filter(x=>x!==i);store.set('fwk-ready',ticks);prog()});
+
+/* ---------- sources ---------- */
+const SRC=[
+ ['https://www.thestar.com.my/metro/metro-news/2026/12/03/54-evacuated-in-tmn-rashna-during-dec-1-rain','The Star: 54 evacuated in Tmn Rashna during Dec 1 rain (Dec 2026)'],
+ ['https://www.thestar.com.my/metro/metro-news/2026/12/03/klangs-rm36mil-flood-mitigation-works-to-complete-by-mid-next-year',"The Star: Klang's RM36mil flood mitigation works (Dec 2026)"],
+ ['https://newswav.com/article/outdated-development-plans-cause-of-recurrent-klang-floods-A2510_JP5UZb','Media Selangor: Outdated development plans cause of recurrent Klang floods (Oct 2025)'],
+ ['https://thesun.my/news/population-growth-rubbish-buildup-add-to-klang-valley-flash-flood-risk-says-expert/','theSun: Population growth and rubbish build-up add to flash flood risk'],
+ ['https://www.thevibes.com/index.php/articles/news/78721/severe-flash-floods-hit-parts-of-klang-clogged-drains-reported','The Vibes: Severe flash floods hit parts of Klang, clogged drains reported (Nov 2022)'],
+ ['https://www.thestar.com.my/metro/metro-news/2024/11/25/parts-of-klang-hit-by-flash-floods-after-late-afternoon-downpour','The Star: Parts of Klang hit by flash floods after late afternoon downpour (Nov 2024)'],
+ ['https://www.thestar.com.my/news/nation/2025/01/05/heavy-rain-causes-flash-floods-in-parts-of-klang-on-jan-5','The Star: Heavy rain causes flash floods in parts of Klang on Jan 5 (2025)'],
+ ['https://www.mbdk.gov.my/en/news/rtb-klang-five-projects-completed-early-using-latest-rainfall-data-to-improve-drainage-system','MBDK: RTB Klang projects use latest rainfall data'],
+ ['https://www.thestar.com.my/metro/metro-news/2026/04/13/selangor-ramps-up-flood-defences','The Star: Selangor ramps up flood defences (Apr 2026)'],
+ ['https://www.thestar.com.my/metro/metro-news/2026/10/30/rm18mil-drain-upgrades-for-klangs-tmn-melawis',"The Star: RM18mil drain upgrades for Klang's Tmn Melawis (Oct 2026)"],
+ ['https://www.thestar.com.my/news/nation/2026/11/16/three-high-capacity-pumps-installed-to-tackle-flash-floods-in-bukit-raja','The Star: Three high-capacity pumps in Bukit Raja (Nov 2026)'],
+ ['https://selangorjournal.my/?p=319065','Selangor Journal: RM7.3mil retention pond in Taman Mutiara Bukit Raja'],
+ ['https://bernama.com/tv/news.php?id=2621849','Bernama: Selangor studying new retention ponds; Budget 2027 RM100mil (Oct 2026)'],
+ ['https://www.malaymail.com/news/malaysia/2021/12/30/selangor-once-deemed-best-prepared-to-weather-disaster-so-why-did-it-fail-t/2031961','Malay Mail: December 2021 rainfall'],
+ ['https://www.thevibes.com/index.php/articles/news/50214/sgor-govt-caught-by-surprise-over-extremely-heavy-rainfall-mb','The Vibes: High tide during the December 2021 floods'],
+ ['https://sdgs.un.org/goals','United Nations: The 17 Sustainable Development Goals']
+];
+$('#srclist').innerHTML=SRC.map(([u,t])=>`<li><a href="${u}">${t}</a></li>`).join('');
+
+/* ================= GAME ================= */
+const GW=120,GH=78,S=3,CS=8,P=S*CS;
+const E=0,D=1,R=2,W=3,T=4,PI=5,GA=6;
+const TP=[[235,84,60],[255,209,102],[240,240,236],[90,180,230],[120,200,120]];
+const LEVELS=[
+ {name:'First rain',target:.6,water:1.9,
+  hint:'Dig from the rain cloud down to the retention pond. Pass the 3 dry plants on the way for 3 stars, then press Start the rain.',
+  fact:'Retention ponds hold storm water and release it slowly. The RM7.3mil pond at Taman Mutiara Bukit Raja does this for a low-lying part of Klang.',
+  ops:[['e',4,1,6,3],['s',5,1,4,1],['r',14,10,10,2],['f',6,9],['f',18,16],['f',30,18],['p',26,19,10,5]]},
+ {name:'Save the taman',target:.6,water:2.1,
+  hint:'Two homes sit in the soil. Steer the water around them. The concrete blocks the direct route.',
+  fact:'Water always takes the lowest path. That is why Klang Royal City Council is upgrading drains in older estates like Taman Melawis, where water used to collect around homes.',
+  ops:[['e',17,1,7,3],['s',18,1,5,1],['r',8,9,24,1],['h',32,13,4,3],['h',12,15,5,3],['f',19,4],['f',5,12],['f',5,17],['p',3,20,10,4]]},
+ {name:'Clear the longkang',target:.55,water:2.2,
+  hint:'The concrete drain is full of rubbish. Swipe it clear, then lead the water through the drain to the pond. Do not dig straight down!',
+  fact:'Rubbish and sand in drains cut how much water they can carry. Residents of Taman Sri Andalas blamed sand trapped under the road for their flash floods.',
+  ops:[['e',30,1,6,3],['s',31,1,4,1],['r',6,9,20,1],['r',8,12,23,1],['r',30,9,1,3],['e',6,10,24,2],['t',14,10,2,2],['t',21,10,2,2],['h',29,20,5,3],['f',32,6],['f',27,8],['f',6,15],['p',4,19,9,5]]},
+ {name:'The culvert pipe',target:.6,water:2.0,
+  hint:'A concrete wall splits the land. Lead the rain into the pipe funnel on the left, and it comes out on the other side.',
+  fact:'Culverts are pipes that carry water under roads and walls. Selangor JPS builds cross-drainage culverts as part of its Flood Mitigation Plans.',
+  ops:[['e',3,1,6,3],['s',4,1,4,1],['r',19,1,2,24],['pipe',[6,12,4,1],[[6,13,16,2]],[22,13,2,2]],['h',8,20,4,3],['f',7,8],['f',22,16],['f',30,17],['p',26,19,10,5]]},
+ {name:'Open the watergate',target:.6,water:2.2,
+  hint:'The concrete basin has two watergates. The left one leads to a home! Tap the wheels: close the left gate, open the right gate, then dig to the pond.',
+  fact:'Watergates and sluice gates control where water flows. Residents in Klang asked for upgraded watergates, and Selangor JPS installs control sluice gates in its flood projects.',
+  ops:[['e',17,1,6,3],['s',18,1,4,1],['r',12,10,16,1],['r',11,6,1,5],['r',28,6,1,5],['e',12,6,16,4],['e',6,8,5,2],['e',6,10,2,8],['e',29,8,4,2],['g',11,8,1,2,1],['g',28,8,1,2,0],['h',5,19,5,3],['f',20,5],['f',31,12],['f',31,16],['p',28,19,9,5]]},
+ {name:'Monsoon surge',target:.6,water:2.1,
+  hint:'Three homes, two layers of concrete and a culvert blocked with rubbish. Find the safest route, and water all 3 plants.',
+  fact:'Rain is getting more intense with climate change. Selangor now designs flood projects with the latest rainfall data, so ponds and drains can cope with future storms.',
+  ops:[['e',2,1,8,3],['s',3,1,5,1],['r',2,7,26,1],['r',12,13,14,1],['r',28,13,11,1],['t',26,13,2,1],['h',32,4,4,2],['h',4,15,4,3],['h',15,21,5,3],['f',16,5],['f',28,9],['f',27,17],['p',26,20,11,4]]}
+];
+
+const cv=$('#game'),cx=cv.getContext('2d');
+cv.width=GW*CS;cv.height=GH*CS;
+const off=document.createElement('canvas');off.width=GW;off.height=GH;
+const ox=off.getContext('2d'),img=ox.createImageData(GW,GH);
+let grid,zone,nz,stamp,tick=0,L,li=0,houses,pond,src,sources,pipes,gates,plants,pondCells,trashTotal,trashLeft,waterLeft,waterTotal,state='ready',lastPond=0,still=0,pondCount=0,limits;
+let best=store.get('fwk-best2',[0,0,0,0,0,0]);
+
+function build(i){
+  li=i;L=LEVELS[i];
+  grid=new Uint8Array(GW*GH).fill(D);zone=new Uint8Array(GW*GH);stamp=new Uint32Array(GW*GH);
+  nz=new Float32Array(GW*GH);for(let k=0;k<nz.length;k++)nz[k]=Math.random();
+  houses=[];sources=[];pipes=[];gates=[];plants=[];pond=null;src=null;
+  const rect=(x,y,w,h,f)=>{for(let j=y*S;j<(y+h)*S;j++)for(let q=x*S;q<(x+w)*S;q++)if(q>=0&&j>=0&&q<GW&&j<GH)f(j*GW+q,q,j)};
+  for(const op of L.ops){
+    const [t,x,y,w,h]=op;
+    if(t==='e')rect(x,y,w,h,k=>{grid[k]=E});
+    else if(t==='r')rect(x,y,w,h,k=>{grid[k]=R});
+    else if(t==='t')rect(x,y,w,h,k=>{grid[k]=T});
+    else if(t==='s'){src={x,y,w,h};rect(x,y,w,h,(k,q,j)=>{grid[k]=E;zone[k]=3;if(j===y*S)sources.push(k)})}
+    else if(t==='h'){rect(x-1,y-1,w+2,h+1,k=>{grid[k]=E});const n=houses.length;rect(x,y,w,h,k=>{zone[k]=10+n});houses.push({x,y,w,h,hit:0})}
+    else if(t==='f'){rect(x,y,1,1,k=>{grid[k]=E});plants.push({x,y,got:false,t:0})}
+    else if(t==='p'){rect(x-1,y,1,h+1,k=>{grid[k]=R});rect(x+w,y,1,h+1,k=>{grid[k]=R});rect(x,y+h,w,1,k=>{grid[k]=R});rect(x,y,w,h,k=>{grid[k]=E;zone[k]=1});pond={x,y,w,h}}
+    else if(t==='pipe'){const [,inn,segs,out]=op,n=pipes.length;segs.forEach(s=>rect(...s,k=>{grid[k]=PI}));rect(...inn,k=>{grid[k]=E;zone[k]=20+n});const outs=[];rect(...out,k=>{grid[k]=E;outs.push(k)});pipes.push({inn,segs,out,outs,q:0})}
+    else if(t==='g'){const cells=[];rect(x,y,w,h,k=>{cells.push(k)});const g={x,y,w,h,cells,open:!!op[5]};cells.forEach(k=>{grid[k]=g.open?E:GA});gates.push(g)}
+  }
+  rect(0,0,40,1,k=>{grid[k]=R});rect(0,25,40,1,k=>{grid[k]=R});rect(0,0,1,26,k=>{grid[k]=R});rect(39,0,1,26,k=>{grid[k]=R});
+  pondCells=pond.w*pond.h*S*S;
+  trashTotal=0;for(let k=0;k<grid.length;k++)if(grid[k]===T)trashTotal++;
+  trashLeft=trashTotal;
+  limits=houses.map(h=>Math.round(h.w*h.h*S*S*.4));
+  waterTotal=waterLeft=Math.round(pondCells*L.water);
+  state='ready';still=0;lastPond=0;pondCount=0;tick=0;
+  $('#modal').hidden=true;$('#go').disabled=false;$('#go').textContent='Start the rain';
+  $('#hint').innerHTML=`<b>Level ${i+1}: ${L.name}.</b> ${L.hint}`;
+  $('#m-goal').style.left=(L.target*100)+'%';
+  renderLevels();hud();
+}
+function renderLevels(){
+  $('#levels').innerHTML=LEVELS.map((l,i)=>`<button data-l="${i}" class="${i===li?'on':''}" aria-label="Level ${i+1}: ${l.name}${best[i]?', best '+best[i]+' of 3 stars':''}">${i+1}<small>${best[i]?'★'.repeat(best[i])+'☆'.repeat(3-best[i]):'new'}</small></button>`).join('');
+}
+$('#levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b)build(+b.dataset.l)});
+
+function mv(a,b){grid[a]=E;const z=zone[b];if(z>=10&&z<20){houses[z-10].hit++;return}if(z>=20&&z<30){pipes[z-20].q++;return}grid[b]=W;stamp[b]=tick}
+function step(){
+  tick++;
+  if(state==='running'&&waterLeft>0){const k=sources[(Math.random()*sources.length)|0];if(grid[k]===E){grid[k]=W;waterLeft--}}
+  for(const p of pipes)for(let n=0;n<2&&p.q>0;n++){const k=p.outs[(Math.random()*p.outs.length)|0];if(grid[k]===E){grid[k]=W;p.q--}}
+  const lr=tick&1;
+  for(let y=GH-2;y>0;y--){
+    const row=y*GW;
+    for(let q=1;q<GW-1;q++){
+      const k=row+(lr?q:GW-1-q);
+      if(grid[k]!==W||stamp[k]===tick)continue;
+      const b=k+GW;
+      if(grid[b]===E){mv(k,b);continue}
+      const d=Math.random()<.5?-1:1;
+      if(grid[b+d]===E){mv(k,b+d);continue}
+      if(grid[b-d]===E){mv(k,b-d);continue}
+      if(grid[k+d]===E){mv(k,k+d);continue}
+      if(grid[k-d]===E)mv(k,k-d);
+    }
+  }
+}
+function check(){
+  let c=0;for(let k=0;k<grid.length;k++)if(zone[k]===1&&grid[k]===W)c++;
+  pondCount=c;
+  for(const pl of plants){if(pl.got)continue;
+    for(let j=pl.y*S-1;j<=pl.y*S+S&&!pl.got;j++)for(let i=pl.x*S-1;i<=pl.x*S+S;i++)if(grid[j*GW+i]===W){pl.got=true;pl.t=tick;break}}
+  if(state!=='running')return;
+  if(c/pondCells>=L.target){finish(true);return}
+  for(let i=0;i<houses.length;i++)if(houses[i].hit>=limits[i]){finish(false,'home');return}
+  if(waterLeft===0&&pipes.every(p=>p.q===0)){if(c===lastPond)still++;else still=0;lastPond=c;if(still>300)finish(false,'dry')}
+}
+function dig(gx,gy){
+  if(state==='won'||state==='lost')return;
+  const r=3.4,r2=r*r;
+  for(let j=Math.floor(gy-r);j<=gy+r;j++)for(let i=Math.floor(gx-r);i<=gx+r;i++){
+    if(i<1||j<1||i>=GW-1||j>=GH-1)continue;
+    const dx=i+.5-gx,dy=j+.5-gy;if(dx*dx+dy*dy>r2)continue;
+    const k=j*GW+i;
+    if(grid[k]===D)grid[k]=E;else if(grid[k]===T){grid[k]=E;trashLeft--}
+  }
+}
+function toggleGate(g){g.open=!g.open;for(const k of g.cells)grid[k]=g.open?E:GA}
+function gateAt(gx,gy){const lx=gx/S,ly=gy/S;return gates.find(g=>lx>g.x-1.6&&lx<g.x+g.w+1.6&&ly>g.y-1.6&&ly<g.y+g.h+1.6)}
+let down=false,px=0,py=0;
+const pos=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width*GW,(e.clientY-b.top)/b.height*GH]};
+cv.addEventListener('pointerdown',e=>{
+  const [x,y]=pos(e);
+  if(state!=='won'&&state!=='lost'){const g=gateAt(x,y);if(g){toggleGate(g);return}}
+  down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}px=x;py=y;dig(px,py)});
+cv.addEventListener('pointermove',e=>{if(!down)return;const [x,y]=pos(e),n=Math.max(1,Math.ceil(Math.hypot(x-px,y-py)/1.2));for(let s=1;s<=n;s++)dig(px+(x-px)*s/n,py+(y-py)*s/n);px=x;py=y});
+const up=()=>{down=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+$('#go').addEventListener('click',()=>{if(state==='ready'){state='running';$('#go').disabled=true;$('#go').textContent='Raining…'}});
+$('#restart').addEventListener('click',()=>build(li));
+$('#mretry').addEventListener('click',()=>build(li));
+$('#mnext').addEventListener('click',()=>{if(state==='won')build(li<LEVELS.length-1?li+1:0);else build(li)});
+
+const star=on=>`<svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" fill="${on?'#ff6a1a':'#d3e0dd'}"/></svg>`;
+const tk=on=>`<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="${on?'#14514b':'#c8d3d6'}"/><path d="M6 10.5l2.6 2.6L14 7.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
+function finish(won,why){
+  state=won?'won':'lost';
+  const got=plants.filter(p=>p.got).length,dry=houses.every(h=>h.hit===0),clean=trashLeft<=0;
+  if(won){
+    best[li]=Math.max(best[li]||0,got);store.set('fwk-best2',best);renderLevels();
+    $('#mt').textContent=got===3?'Perfect! The taman is safe.':'Pond filled! The taman is safe.';
+    $('#mstars').innerHTML=[0,1,2].map(i=>star(i<got)).join('')+`<span class="sr" style="position:absolute;left:-9999px">${got} of 3 stars</span>`;
+    $('#mbadges').innerHTML=[[`Plants watered: ${got} of 3`,got===3],[houses.length?'Every home stayed dry':'No homes in the way',dry],[trashTotal?(clean?'All rubbish cleared':'Some rubbish left behind'):'No rubbish on this map',clean]].map(([t,o])=>`<li class="${o?'':'no'}">${tk(o)}${t}</li>`).join('');
+    $('#mfact').textContent=L.fact;
+    $('#mnext').textContent=li<LEVELS.length-1?'Next level':'Back to level 1';
+  }else{
+    $('#mt').textContent=why==='home'?'Oh no, a home got flooded!':'The rain stopped before the pond filled.';
+    $('#mstars').innerHTML='';$('#mbadges').innerHTML='';
+    $('#mfact').textContent=why==='home'
+      ?'Keep the water away from houses. In real life, retention ponds, wider drains and watergates give floodwater a safe place to go.'
+      :'Too much water got stuck on the way. Make your channel slope down, clear any rubbish, and check that the gates are open on the route you want.';
+    $('#mnext').textContent='Try again';
+  }
+  $('#modal').hidden=false;$('#mnext').focus({preventScroll:true});
+}
+
+function draw(){
+  const d=img.data;
+  for(let k=0;k<grid.length;k++){
+    const g=grid[k],n=nz[k],o=k*4;let r,gg,b;
+    if(g===W){const top=k<GW||grid[k-GW]!==W;if(top){r=130;gg=205;b=250}else{r=34+n*18;gg=138+n*26;b=222+n*20}}
+    else if(g===D){r=150+n*26;gg=99+n*18;b=58+n*12}
+    else if(g===R){const v=98+n*26;r=v;gg=v+5;b=v+10}
+    else if(g===T){const p=TP[(n*TP.length)|0];r=p[0];gg=p[1];b=p[2]}
+    else if(g===PI){const v=n*14;r=72+v;gg=118+v;b=124+v}
+    else if(g===GA){const x=k%GW,y=(k/GW)|0;if((x+y)%6<3){r=245;gg=196;b=40}else{r=40;gg=40;b=44}}
+    else{const z=zone[k];if(z===1){r=20;gg=56;b=70}else if(z===3){r=36;gg=44;b=56}else{r=44+n*8;gg=31+n*6;b=23+n*4}}
+    d[o]=r;d[o+1]=gg;d[o+2]=b;d[o+3]=255;
+  }
+  ox.putImageData(img,0,0);
+  cx.imageSmoothingEnabled=false;
+  cx.drawImage(off,0,0,cv.width,cv.height);
+  cx.font='600 15px Archivo,sans-serif';cx.textAlign='center';cx.lineJoin='round';
+  // pipes
+  for(const p of pipes){
+    cx.strokeStyle='#1d3a3f';cx.lineWidth=3;
+    for(const [x,y,w,h] of p.segs){cx.strokeRect(x*P+1.5,y*P+1.5,w*P-3,h*P-3);cx.fillStyle='rgba(255,255,255,.18)';cx.fillRect(x*P+4,y*P+5,w*P-8,5)}
+    const [ix,iy,iw]=p.inn;
+    cx.fillStyle='#9cc6c9';cx.beginPath();cx.moveTo(ix*P-6,iy*P);cx.lineTo((ix+iw)*P+6,iy*P);cx.lineTo((ix+iw)*P,(iy+1)*P);cx.lineTo(ix*P,(iy+1)*P);cx.closePath();cx.globalAlpha=.35;cx.fill();cx.globalAlpha=1;cx.strokeStyle='#cfe8ea';cx.lineWidth=3;cx.stroke();
+    const [ox_,oy,ow,oh]=p.out;cx.strokeStyle='#cfe8ea';cx.lineWidth=3;cx.beginPath();cx.moveTo(ox_*P,oy*P);cx.lineTo(ox_*P,(oy+oh)*P);cx.stroke();
+    cx.fillStyle='#fff';cx.fillText('Pipe in',(ix+iw/2)*P,iy*P-6);
+  }
+  // pond
+  const X=pond.x*P,Y=pond.y*P,Wd=pond.w*P,Ht=pond.h*P,gy=Y+Ht*(1-L.target);
+  cx.setLineDash([8,6]);cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.moveTo(X,gy);cx.lineTo(X+Wd,gy);cx.stroke();cx.setLineDash([]);
+  cx.fillStyle='#fff';cx.fillText('Goal',X+Wd-24,gy-6);
+  cx.fillStyle='rgba(8,40,36,.88)';const lbl='Retention pond '+Math.round(pondCount/pondCells*100)+'%',tw=cx.measureText(lbl).width+18;
+  cx.fillRect(X+Wd/2-tw/2,Y+Ht+P*.2,tw,22);cx.fillStyle='#fff';cx.fillText(lbl,X+Wd/2,Y+Ht+P*.2+16);
+  // houses
+  houses.forEach((h,i)=>{
+    const hx=h.x*P,hy=h.y*P,hw=h.w*P,hh=h.h*P,f=Math.min(1,h.hit/limits[i]);
+    cx.fillStyle='#f3e6c6';cx.fillRect(hx,hy,hw,hh);
+    cx.fillStyle='#c4532d';cx.beginPath();cx.moveTo(hx-8,hy+2);cx.lineTo(hx+hw/2,hy-P*.85);cx.lineTo(hx+hw+8,hy+2);cx.closePath();cx.fill();
+    cx.fillStyle='#2b3a40';cx.fillRect(hx+hw*.15,hy+hh*.25,hw*.22,hh*.28);cx.fillRect(hx+hw*.6,hy+hh*.4,hw*.22,hh*.6);
+    if(f>0){cx.fillStyle='rgba(60,160,235,.85)';cx.fillRect(hx,hy+hh*(1-f),hw,hh*f);cx.strokeStyle='#ff3b30';cx.lineWidth=3;cx.strokeRect(hx,hy,hw,hh)}
+  });
+  // plants
+  for(const pl of plants){
+    const bx=(pl.x+.5)*P,by=(pl.y+1)*P-2,g=pl.got,grow=g?Math.min(1,(tick-pl.t)/30):0,s=1+grow*.5;
+    cx.strokeStyle=g?'#2f8a3c':'#8a6b3d';cx.lineWidth=3;cx.beginPath();cx.moveTo(bx,by);cx.lineTo(bx,by-14*s);cx.stroke();
+    cx.fillStyle=g?'#5ed06a':'#a7834e';
+    cx.beginPath();cx.ellipse(bx-6*s,by-(g?12:8)*s,7*s,3.5*s,g?-.5:.6,0,7);cx.fill();
+    cx.beginPath();cx.ellipse(bx+6*s,by-(g?15:9)*s,7*s,3.5*s,g?.5:-.6,0,7);cx.fill();
+    if(g&&grow<1){cx.strokeStyle='rgba(255,255,255,'+(1-grow)+')';cx.lineWidth=2;cx.beginPath();cx.arc(bx,by-10,10+grow*16,0,7);cx.stroke()}
+  }
+  // gates
+  for(const g of gates){
+    const gx=(g.x+g.w/2)*P,gy2=(g.y+g.h/2)*P,r=15;
+    cx.fillStyle=g.open?'#2f9e8b':'#e0412b';cx.beginPath();cx.arc(gx,gy2,r,0,7);cx.fill();
+    cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.arc(gx,gy2,r-6,0,7);cx.moveTo(gx-r+3,gy2);cx.lineTo(gx+r-3,gy2);cx.moveTo(gx,gy2-r+3);cx.lineTo(gx,gy2+r-3);cx.stroke();
+    const lb=g.open?'Open':'Closed',lw=cx.measureText(lb).width+12;
+    cx.fillStyle='rgba(0,0,0,.7)';cx.fillRect(gx-lw/2,gy2-r-24,lw,19);cx.fillStyle='#fff';cx.fillText(lb,gx,gy2-r-9);
+  }
+  // cloud
+  const cxp=(src.x+src.w/2)*P,cyp=src.y*P-2;
+  cx.fillStyle='#e6eef1';
+  [[-.32,0,.26],[0,-.12,.34],[.32,0,.26]].forEach(([a,b,r])=>{cx.beginPath();cx.arc(cxp+a*src.w*P,cyp+b*P*2,r*src.w*P*.7,0,7);cx.fill()});
+  if(state==='running'&&waterLeft>0){cx.strokeStyle='#bfe3ff';cx.lineWidth=2;for(let i=0;i<5;i++){const x=cxp+(i-2)*src.w*P*.18,y=cyp+P*.4+((tick*3+i*9)%14);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-2,y+7);cx.stroke()}}
+}
+function hud(){
+  const pf=pondCount/pondCells;
+  $('#h-pond').textContent=Math.round(pf*100)+'% of '+Math.round(L.target*100)+'% goal';
+  $('#m-pond').style.width=Math.min(100,pf*100)+'%';
+  $('#h-plant').textContent=plants.filter(p=>p.got).length+' of '+plants.length;
+  $('#h-home').textContent=houses.length?houses.filter(h=>h.hit===0).length+' of '+houses.length:'None on this map';
+  $('#h-rain').textContent=Math.round(waterLeft/waterTotal*100)+'%';
+  $('#m-rain').style.width=(waterLeft/waterTotal*100)+'%';
+}
+let frame=0;
+function loop(){
+  if(view==='play'&&!document.hidden){step();step();check();draw();if(++frame%6===0)hud()}
+  requestAnimationFrame(loop);
+}
+build(0);route();draw();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
